@@ -834,3 +834,215 @@ window.SKIP_DRILLS = [
     expl: '<b>スキップ（無回答）が正解！</b> 0択消去で無理にマークするより、その1分を使って「🚩見直しマーク」を付けた他の計算問題（確実に+1取れる問題）の検算に使う方が圧倒的にスコアが上がります。'
   }
 ];
+
+
+/* =====================================================================
+ *  ALGEBRA DRILLS (24 EMA Upper Level Questions — 6 Core Categories)
+ * ===================================================================== */
+window.ALGEBRA_CATS = [
+  { id: 'linear',  name: 'Linear Equations & Inequalities', ja: '一次方程式・不等式', tip: '負の数で両辺を割るときは不等号の向きが逆転！分数方程式は最小公倍数を掛けて一気に整数化。' },
+  { id: 'slope',   name: 'Slope, Graphs & Linear Functions', ja: '傾き・グラフ・直線', tip: '一般形 Ax + By = C は必ず y = mx + b に直して傾き m と切片 b を読む。平行＝傾き同じ、垂直＝積が −1。' },
+  { id: 'word',    name: 'Word Problems & Proportions',     ja: '文章→数式変換・割合・比', tip: '「A less than B」は B − A（順番が逆！）、「twice the square of x」は 2x²。英語表現を正確に式にする。' },
+  { id: 'quad',    name: 'Factoring & Quadratics',          ja: '因数分解・二次方程式', tip: 'x² − y² = (x+y)(x−y) と (x±a)² の展開・因数分解は超頻出！解の和や積を問う問題にも注意。' },
+  { id: 'func',    name: 'Functions, Exponents & Radicals', ja: '関数・指数法則・平方根', tip: '負の数の2乗はプラス：(−3)² = 9。指数法則 aᵐ·aⁿ = aᵐ⁺ⁿ、(aᵐ)ⁿ = aᵐⁿ を使いこなそう。' },
+  { id: 'systems', name: 'Systems & Algebraic Manipulation',ja: '連立方程式・文字式変形', tip: 'x と y を別々に求めなくても、2式をそのまま足す・引くだけで答え（例：x + y）が一瞬で出ることが多い！' }
+];
+
+window.ALGEBRA_DRILLS = [
+  /* 1. Linear Equations & Inequalities */
+  {
+    id: 'ad-1', cat: 'linear', topic: '一次方程式（カッコ展開）',
+    prompt: 'If 3(2<i>x</i> − 5) = 4<i>x</i> + 7, what is the value of <i>x</i>?',
+    choices: ['4', '8', '11', '12', '22'],
+    ans: 'C',
+    expl: '左辺を展開：6<i>x</i> − 15 = 4<i>x</i> + 7 → 2<i>x</i> = 22 → <i>x</i> = <b>11</b>。'
+  },
+  {
+    id: 'ad-2', cat: 'linear', topic: '分数を含む一次方程式',
+    prompt: 'If {{frac:<i>x</i>|3}} + {{frac:<i>x</i>|4}} = 14, what is the value of <i>x</i>?',
+    choices: ['12', '18', '21', '24', '28'],
+    ans: 'D',
+    expl: '両辺に 12 を掛ける：4<i>x</i> + 3<i>x</i> = 168 → 7<i>x</i> = 168 → <i>x</i> = <b>24</b>。'
+  },
+  {
+    id: 'ad-3', cat: 'linear', topic: '一次不等式（負の数で割る）',
+    prompt: 'If 9 − 3<i>x</i> ≥ 24, what is the GREATEST possible value of <i>x</i>?',
+    choices: ['−11', '−5', '5', '11', '15'],
+    ans: 'B',
+    expl: '−3<i>x</i> ≥ 15 → 両辺を −3 で割ると不等号が逆転！<i>x</i> ≤ −5。よって最大の値は <b>−5</b>。'
+  },
+  {
+    id: 'ad-4', cat: 'linear', topic: '絶対値の方程式',
+    prompt: 'What is the product of the two solutions to |3<i>x</i> − 6| = 12?',
+    choices: ['−12', '−6', '6', '12', '18'],
+    ans: 'A',
+    expl: '3<i>x</i> − 6 = 12 → <i>x</i> = 6、3<i>x</i> − 6 = −12 → <i>x</i> = −2。積は 6 × (−2) = <b>−12</b>。'
+  },
+
+  /* 2. Slope, Graphs & Linear Functions */
+  {
+    id: 'ad-5', cat: 'slope', topic: '一般形から傾き（Slope）を求める',
+    svg: `<svg viewBox="0 0 195 140" width="195" height="140" class="gsvg">
+      <line x1="15" y1="65" x2="180" y2="65" stroke="#111" stroke-width="1.5"/>
+      <line x1="65" y1="15" x2="65" y2="130" stroke="#111" stroke-width="1.5"/>
+      <line x1="35" y1="128" x2="155" y2="28" stroke="#1f3a5f" stroke-width="2.2"/>
+      <text x="108" y="38" font-size="12" font-style="italic">5x − 4y = 20</text>
+      <text x="172" y="60" font-size="11" font-style="italic">x</text>
+      <text x="70" y="24" font-size="11" font-style="italic">y</text>
+    </svg>`,
+    prompt: 'What is the slope of the line whose equation is 5<i>x</i> − 4<i>y</i> = 20?',
+    choices: ['−{{frac:5|4}}', '−{{frac:4|5}}', '{{frac:4|5}}', '{{frac:5|4}}', '5'],
+    ans: 'D',
+    expl: '−4<i>y</i> = −5<i>x</i> + 20 → <i>y</i> = {{frac:5|4}}<i>x</i> − 5。傾き <i>m</i> = <b>{{frac:5|4}}</b>。'
+  },
+  {
+    id: 'ad-6', cat: 'slope', topic: 'グラフから直線の方程式を読む',
+    svg: `<svg viewBox="0 0 195 150" width="195" height="150" class="gsvg">
+      <line x1="15" y1="100" x2="180" y2="100" stroke="#111" stroke-width="1.5"/>
+      <line x1="65" y1="15" x2="65" y2="140" stroke="#111" stroke-width="1.5"/>
+      <line x1="25" y1="50" x2="165" y2="120" stroke="#1f3a5f" stroke-width="2.2"/>
+      <circle cx="65" cy="70" r="3.5" fill="#d93025"/>
+      <circle cx="125" cy="100" r="3.5" fill="#d93025"/>
+      <text x="30" y="64" font-size="11">(0, 3)</text>
+      <text x="122" y="116" font-size="11">(6, 0)</text>
+    </svg>`,
+    prompt: 'A line in the <i>xy</i>-plane passes through (0, 3) and (6, 0). Which of the following is the equation of this line?',
+    choices: ['<i>y</i> = −{{frac:1|2}}<i>x</i> + 3', '<i>y</i> = {{frac:1|2}}<i>x</i> + 3', '<i>y</i> = −2<i>x</i> + 3', '<i>y</i> = 2<i>x</i> − 6', '<i>y</i> = −{{frac:1|2}}<i>x</i> + 6'],
+    ans: 'A',
+    expl: '<i>y</i>切片は 3。傾き <i>m</i> = (0 − 3)/(6 − 0) = −{{frac:3|6}} = −{{frac:1|2}}。よって <b><i>y</i> = −{{frac:1|2}}<i>x</i> + 3</b>。'
+  },
+  {
+    id: 'ad-7', cat: 'slope', topic: '平行な直線（Parallel Lines）',
+    prompt: 'Line <i>p</i> is parallel to <i>y</i> = 3<i>x</i> − 4 and passes through the point (2, 11). What is the <i>y</i>-intercept of line <i>p</i>?',
+    choices: ['−4', '3', '5', '7', '17'],
+    ans: 'C',
+    expl: '平行なので傾きは同じ 3 → <i>y</i> = 3<i>x</i> + <i>b</i>。(2, 11) を代入：11 = 3(2) + <i>b</i> → <i>b</i> = <b>5</b>。'
+  },
+  {
+    id: 'ad-8', cat: 'slope', topic: '垂直な直線の傾き（Perpendicular）',
+    prompt: 'Line <i>k</i> has a slope of {{frac:2|3}}. What is the slope of a line that is PERPENDICULAR to line <i>k</i>?',
+    choices: ['−{{frac:3|2}}', '−{{frac:2|3}}', '{{frac:2|3}}', '{{frac:3|2}}', '−1'],
+    ans: 'A',
+    expl: '垂直（perpendicular）な直線の傾きは「負の逆数（negative reciprocal）」：{{frac:2|3}} → <b>−{{frac:3|2}}</b>。'
+  },
+
+  /* 3. Word Problems & Proportions */
+  {
+    id: 'ad-9', cat: 'word', topic: '英語文章→方程式の変換',
+    prompt: 'Four less than twice the square of a positive integer <i>x</i> is 124. What is the value of <i>x</i>?',
+    choices: ['6', '7', '8', '9', '16'],
+    ans: 'C',
+    expl: '「twice the square of <i>x</i>」＝2<i>x</i>²、「Four less than 〜」＝2<i>x</i>² − 4。よって 2<i>x</i>² − 4 = 124 → 2<i>x</i>² = 128 → <i>x</i>² = 64 → <i>x</i> = <b>8</b>。（EMAミニテスト準拠！）'
+  },
+  {
+    id: 'ad-10', cat: 'word', topic: '連続する整数の文章題',
+    prompt: 'The sum of three consecutive even integers is 78. What is the LARGEST of the three integers?',
+    choices: ['24', '26', '28', '30', '32'],
+    ans: 'C',
+    expl: '真ん中の偶数を <i>n</i> とすると (<i>n</i>−2) + <i>n</i> + (<i>n</i>+2) = 3<i>n</i> = 78 → <i>n</i> = 26。最大の数は 26 + 2 = <b>28</b>。'
+  },
+  {
+    id: 'ad-11', cat: 'word', topic: '比例式（Proportional Reasoning）',
+    prompt: 'A recipe that serves 6 people calls for {{frac:3|4}} cup of sugar. How many cups of sugar are needed to serve 16 people?',
+    choices: ['1{{frac:1|2}}', '2', '2{{frac:1|4}}', '2{{frac:1|2}}', '3'],
+    ans: 'B',
+    expl: '人数は {{frac:16|6}} = {{frac:8|3}}倍。砂糖＝{{frac:3|4}} × {{frac:8|3}} = {{frac:8|4}} = <b>2</b> cups。'
+  },
+  {
+    id: 'ad-12', cat: 'word', topic: '割引前の元の価格（逆算パーセント）',
+    prompt: 'After a 20% discount, a coat sells for $96. What was the ORIGINAL price of the coat before the discount?',
+    choices: ['$112', '$115.20', '$116', '$120', '$125'],
+    ans: 'D',
+    expl: '元の価格を <i>P</i> とすると 0.80<i>P</i> = 96 → <i>P</i> = 96 ÷ 0.8 = <b>$120</b>。（96 × 1.20 = $115.20 と誤答しやすいので注意！）'
+  },
+
+  /* 4. Factoring & Quadratics */
+  {
+    id: 'ad-13', cat: 'quad', topic: '差の平方（Difference of Squares）',
+    prompt: 'If <i>a</i> + <i>b</i> = 11 and <i>a</i> − <i>b</i> = 4, what is the value of <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup>?',
+    choices: ['15', '28', '44', '105', '121'],
+    ans: 'C',
+    expl: '<i>a</i>² − <i>b</i>² = (<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = 11 × 4 = <b>44</b>。'
+  },
+  {
+    id: 'ad-14', cat: 'quad', topic: '二次方程式の解',
+    prompt: 'What is the positive solution to the equation <i>x</i><sup>2</sup> − 2<i>x</i> − 15 = 0?',
+    choices: ['2', '3', '5', '6', '15'],
+    ans: 'C',
+    expl: '因数分解すると (<i>x</i> − 5)(<i>x</i> + 3) = 0 → <i>x</i> = 5, −3。正の解は <b>5</b>。'
+  },
+  {
+    id: 'ad-15', cat: 'quad', topic: '完全平方の展開',
+    prompt: 'If (<i>x</i> + <i>y</i>)<sup>2</sup> = 64 and <i>xy</i> = 12, what is the value of <i>x</i><sup>2</sup> + <i>y</i><sup>2</sup>?',
+    choices: ['24', '40', '52', '76', '88'],
+    ans: 'B',
+    expl: '(<i>x</i> + <i>y</i>)² = <i>x</i>² + 2<i>xy</i> + <i>y</i>² = 64。2<i>xy</i> = 24 を引くと <i>x</i>² + <i>y</i>² = 64 − 24 = <b>40</b>。'
+  },
+  {
+    id: 'ad-16', cat: 'quad', topic: '文字式の最大公約数（Monomial GCF）',
+    prompt: 'What is the greatest common factor of 16<i>x</i><sup>4</sup><i>y</i><sup>3</sup> and 12<i>x</i><sup>2</sup><i>y</i><sup>7</sup>?',
+    choices: ['4<i>x</i><sup>2</sup><i>y</i><sup>3</sup>', '4<i>x</i><sup>4</sup><i>y</i><sup>7</sup>', '8<i>x</i><sup>2</sup><i>y</i><sup>3</sup>', '48<i>x</i><sup>4</sup><i>y</i><sup>7</sup>', '4<i>xy</i>'],
+    ans: 'A',
+    expl: '16 と 12 の最大公約数は 4、指数は小さい方を採用（<i>x</i>² と <i>y</i>³）→ <b>4<i>x</i>²<i>y</i>³</b>。（EMA公式ミニテスト超定番！）'
+  },
+
+  /* 5. Functions, Exponents & Radicals */
+  {
+    id: 'ad-17', cat: 'func', topic: '関数の値（負の数の代入）',
+    prompt: 'If <i>g</i>(<i>x</i>) = 3<i>x</i><sup>2</sup> − 4<i>x</i> + 5, what is the value of <i>g</i>(−2)?',
+    choices: ['9', '17', '21', '25', '29'],
+    ans: 'D',
+    expl: '<i>g</i>(−2) = 3(−2)² − 4(−2) + 5 = 3(4) + 8 + 5 = 12 + 8 + 5 = <b>25</b>。'
+  },
+  {
+    id: 'ad-18', cat: 'func', topic: '合成関数（Composite Function）',
+    prompt: 'If <i>f</i>(<i>x</i>) = 2<i>x</i> + 1 and <i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> − 3, what is the value of <i>f</i>(<i>g</i>(3))?',
+    choices: ['6', '13', '19', '46', '49'],
+    ans: 'B',
+    expl: '内側から計算！<i>g</i>(3) = 3² − 3 = 6。次に <i>f</i>(6) = 2(6) + 1 = <b>13</b>。'
+  },
+  {
+    id: 'ad-19', cat: 'func', topic: '指数方程式（底を揃える）',
+    prompt: 'If 9<sup><i>n</i></sup> = 27<sup>4</sup>, what is the value of <i>n</i>?',
+    choices: ['4', '6', '8', '9', '12'],
+    ans: 'B',
+    expl: '底を 3 に揃える：(3²)<sup><i>n</i></sup> = (3³)⁴ → 3<sup>2<i>n</i></sup> = 3¹² → 2<i>n</i> = 12 → <i>n</i> = <b>6</b>。'
+  },
+  {
+    id: 'ad-20', cat: 'func', topic: '平方根の方程式',
+    prompt: 'If √(2<i>x</i> + 7) = 5, what is the value of <i>x</i>?',
+    choices: ['−1', '4', '9', '16', '18'],
+    ans: 'C',
+    expl: '両辺を2乗：2<i>x</i> + 7 = 25 → 2<i>x</i> = 18 → <i>x</i> = <b>9</b>。'
+  },
+
+  /* 6. Systems & Algebraic Manipulation */
+  {
+    id: 'ad-21', cat: 'systems', topic: '連立方程式（和を一瞬で求める）',
+    prompt: 'If 3<i>x</i> + 2<i>y</i> = 19 and 2<i>x</i> + 3<i>y</i> = 16, what is the value of <i>x</i> + <i>y</i>?',
+    choices: ['5', '6', '7', '8', '9'],
+    ans: 'C',
+    expl: '2式をそのまま足すと 5<i>x</i> + 5<i>y</i> = 35 → 両辺を5で割って <i>x</i> + <i>y</i> = <b>7</b>！<i>x</i>, <i>y</i> を個別に解く必要なし！'
+  },
+  {
+    id: 'ad-22', cat: 'systems', topic: '連立方程式の文章題',
+    prompt: 'At a bakery, 2 muffins and 1 cookie cost $7, while 1 muffin and 3 cookies cost $11. How much does 1 muffin cost?',
+    choices: ['$1', '$2', '$3', '$4', '$5'],
+    ans: 'B',
+    expl: '2<i>m</i> + <i>c</i> = 7 より <i>c</i> = 7 − 2<i>m</i>。2式目に代入：<i>m</i> + 3(7 − 2<i>m</i>) = 11 → 21 − 5<i>m</i> = 11 → 5<i>m</i> = 10 → <i>m</i> = <b>$2</b>。'
+  },
+  {
+    id: 'ad-23', cat: 'systems', topic: '等式の変形（Solving for a Variable）',
+    prompt: 'If <i>P</i> = 2<i>L</i> + 2<i>W</i>, which of the following expresses <i>W</i> in terms of <i>P</i> and <i>L</i>?',
+    choices: ['<i>W</i> = <i>P</i> − 2<i>L</i>', '<i>W</i> = {{frac:<i>P</i> − 2<i>L</i>|2}}', '<i>W</i> = {{frac:<i>P</i>|2}} − 2<i>L</i>', '<i>W</i> = 2<i>P</i> − <i>L</i>', '<i>W</i> = {{frac:<i>P</i> + 2<i>L</i>|2}}'],
+    ans: 'B',
+    expl: '2<i>W</i> = <i>P</i> − 2<i>L</i> → 両辺を2で割って <i>W</i> = <b>{{frac:<i>P</i> − 2<i>L</i>|2}}</b>。'
+  },
+  {
+    id: 'ad-24', cat: 'systems', topic: '分数式の約分（Rational Expression）',
+    prompt: 'For <i>x</i> ≠ −4, which expression is equivalent to {{frac:<i>x</i><sup>2</sup> − 16|<i>x</i> + 4}}?',
+    choices: ['<i>x</i> − 4', '<i>x</i> + 4', '<i>x</i> − 16', '<i>x</i><sup>2</sup> − 4', '4<i>x</i>'],
+    ans: 'A',
+    expl: '分子を因数分解：(<i>x</i> − 4)(<i>x</i> + 4) ÷ (<i>x</i> + 4) = <b><i>x</i> − 4</b>。'
+  }
+];

@@ -1,6 +1,6 @@
 // SSAT 模試 Service Worker: オフラインでも使えるようにファイルをキャッシュする。
 // オンライン時は常に最新の index.html を取得し（network-first）、オフライン時はキャッシュを使う。
-const CACHE = 'ssat-mock-v4-plan-sync';
+const CACHE = 'ssat-mock-v5-algebra-report';
 const FILES = ['./', './index.html', './mock4-data.js', './ema-upgrade-t123.js', './drills-data.js', './vocab-extra.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

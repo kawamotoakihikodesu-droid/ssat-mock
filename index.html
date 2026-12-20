@@ -483,7 +483,7 @@ function renderHome(){
       <h2>🎯 合格スコア達成プログラム（2000+ / 2090 目標）</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <a class="btn" style="background:#fff;color:#1f3a5f;text-decoration:none" href="#/plan">📅 4週間学習プランを見る</a>
-        <a class="btn" style="background:#0d7c8a;color:#fff;text-decoration:none" href="#/drills">📐 弱点特訓ドリル（図形・読解・語根）</a>
+        <a class="btn" style="background:#0d7c8a;color:#fff;text-decoration:none" href="#/drills">📐 弱点特訓ドリル（図形・代数・読解・語根）</a>
         <a class="btn" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);text-decoration:none" href="#/vocab">📚 強化単語集（${VOCAB.length}語）</a>
       </div>
     </div>
@@ -828,20 +828,28 @@ const topicKey = q => q.sec==='quant' ? 'Math: ' + mathCat(q.topic) : q.sec==='r
 const SEC_LABEL = {verbal:'Verbal（語彙・類推）', quant:'Quantitative（数学）', reading:'Reading（長文読解）'};
 const fmtRaw = x => (Math.round(x*100)/100).toString();
 
-/* --- SSAT Upper Level Scaled Score & Percentile Estimator (Calibrated to Dec 11 Report) --- */
+/* --- SSAT Upper Level Scaled Score & Percentile Estimator (Grade 8 Official Equating Calibrated) --- */
 function estSectionScaled(sec, raw, total){
   if (!total) return null;
   const maxRaw = sec==='verbal' ? 60 : sec==='quant' ? 50 : 40;
-  const normRaw = (raw / total) * maxRaw;
-  // Upper Level scale 500-800; calibrated so V~566(7%), R~590(11%), Q~683(48%)
-  const ratio = Math.max(0, Math.min(1, normRaw / maxRaw));
-  const scaled = Math.round(500 + Math.pow(ratio, 0.88) * 300);
-  // Rough Grade 8-9 Upper Level percentile curve
-  const pCurve = sec==='quant'
-    ? [[500,1],[580,10],[630,25],[683,48],[710,62],[740,78],[770,90],[800,99]]
+  const normRaw = Math.max(0, Math.min(maxRaw, (raw / total) * maxRaw));
+  // Piecewise linear raw-to-scaled curve calibrated to Grade 8 official anchors
+  const sCurve = sec==='quant'
+    ? [[0,500],[5,560],[12,625],[18.25,683],[20,689],[28,725],[36,758],[43,785],[50,800]]
     : sec==='reading'
-    ? [[500,1],[560,6],[590,11],[635,30],[665,48],[695,66],[725,82],[760,94],[800,99]]
-    : [[500,1],[566,7],[610,20],[650,40],[680,58],[710,74],[745,88],[780,96],[800,99]];
+    ? [[0,500],[4,552],[7.5,590],[13,630],[18,660],[24,698],[30,738],[35,772],[40,800]]
+    : [[0,500],[6.25,566],[14,610],[22,646],[27,667],[35,705],[44,745],[52,778],[60,800]];
+  let scaled = 500;
+  for (let i=0; i<sCurve.length-1; i++){
+    const [r1,s1] = sCurve[i], [r2,s2] = sCurve[i+1];
+    if (normRaw >= r1 && normRaw <= r2){ scaled = Math.round(s1 + (s2-s1)*(normRaw-r1)/(r2-r1)); break; }
+    if (normRaw > r2) scaled = s2;
+  }
+  const pCurve = sec==='quant'
+    ? [[500,1],[580,10],[630,25],[683,48],[689,50],[715,65],[740,78],[770,90],[800,99]]
+    : sec==='reading'
+    ? [[500,1],[560,6],[590,11],[635,32],[660,50],[695,68],[725,82],[760,94],[800,99]]
+    : [[500,1],[566,7],[610,20],[645,38],[667,50],[705,72],[745,88],[780,96],[800,99]];
   let pct = 1;
   for (let i=0; i<pCurve.length-1; i++){
     const [s1,p1] = pCurve[i], [s2,p2] = pCurve[i+1];
@@ -1344,47 +1352,49 @@ function installCard(){
 const LS_PLAN = 'ssatMock.plan.v1';
 const PLAN_WEEKS = [
   {
-    wk: 'Week 1', title: '土台固め：−¼ルール定着 & 語根・図形前半 → フル模試 1',
-    focus: 'Verbal 5 : Reading 4 : Math(図形) 1 ／ 週末に「フル模試 1（EMA準拠）」を通し受験',
+    wk: 'Week 1', title: '土台固め：−¼ルール定着 & 語根・Algebra/図形前半 → フル模試 1',
+    focus: 'Verbal 40% : Reading 35% : Math(代数＋図形) 25% ／ 週末に「フル模試 1（EMA準拠）」を通し受験',
     tasks: [
-      { id:'w1-1', text:'誤答ペナルティ（−¼）スキップ判断トレーナー8問をクリアし、「2択以上消去→解答／0〜1択消去→Skip」を体得する', link:'#/drills/skip', linkLabel:'スキップ練習へ' },
+      { id:'w1-1', text:'誤答ペナルティ（−¼）スキップ判断トレーナー8問をクリアし、「全問埋め禁止・0〜1択消去は必ずSkip」を徹底する', link:'#/drills/skip', linkLabel:'スキップ練習へ' },
       { id:'w1-2', text:'語根・接頭辞・接尾辞ドリル（45個）を1周＋語源推測クイズで80%以上取る（未知語のプラス/マイナス判定力を養成）', link:'#/drills/roots', linkLabel:'語根ドリルへ' },
-      { id:'w1-3', text:'Geometry 図形特訓の前半4分野（角度・平行線 / 面積・斜線部 / 座標 / 図形の移動）を完了する', link:'#/drills/geom', linkLabel:'図形特訓へ' },
-      { id:'w1-4', text:'単語ドリル：追加強化 Tier 1（40語）＋ Set 1〜4 のカード＆クイズを毎日15分', link:'#/vocab', linkLabel:'単語ドリルへ' },
-      { id:'w1-5', text:'【土曜】フル模試 1（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログを記録＆解き直し（目標：Total 1900+）', link:'#/home', linkLabel:'フル模試1へ' }
+      { id:'w1-3', text:'Algebra 代数特訓の前半3分野（一次方程式・不等式 / 傾き・グラフ / 文章→数式変換）12問を完了する', link:'#/drills/algebra', linkLabel:'代数特訓へ' },
+      { id:'w1-4', text:'Geometry 図形特訓の前半4分野（角度・平行線 / 面積・斜線部 / 座標 / 図形の移動）を完了する', link:'#/drills/geom', linkLabel:'図形特訓へ' },
+      { id:'w1-5', text:'単語ドリル：追加強化 Tier 1（40語）＋ Set 1〜4 のカード＆クイズを毎日15分', link:'#/vocab', linkLabel:'単語ドリルへ' },
+      { id:'w1-6', text:'【土曜】フル模試 1（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログ記録＆解き直し（目標：Total 1920+）', link:'#/home', linkLabel:'フル模試1へ' }
     ]
   },
   {
-    wk: 'Week 2', title: 'Reading 攻略 & アナロジー・図形後半 → フル模試 2',
-    focus: 'Reading 5分/題ペースとひっかけ消去 ／ 週末に「フル模試 2（EMA準拠）」を通し受験',
+    wk: 'Week 2', title: 'Reading 根拠行確認 & 代数・図形後半 → フル模試 2',
+    focus: 'Reading「本文の該当行に戻って確認（Details & Inference）」＋ 代数＆図形全単元制覇 ／ 週末に「フル模試 2」',
     tasks: [
-      { id:'w2-1', text:'Reading 攻略・ひっかけ消去ドリル全4パッセージ（5分タイマー）を解き、極端表現・本文外情報の罠を見抜く', link:'#/drills/reading', linkLabel:'Readingドリルへ' },
+      { id:'w2-1', text:'Reading 攻略ドリル全4パッセージ（5分タイマー）を解き、記憶で選ばず「必ず本文の該当行に戻って根拠を確認」する癖をつける', link:'#/drills/reading', linkLabel:'Readingドリルへ' },
       { id:'w2-2', text:'アナロジー練習（全12タイプ）で「ブリッジ文」を作り、20問×3セット実施（語順逆転の罠に注意）', link:'#/vocab/analogy', linkLabel:'アナロジーへ' },
-      { id:'w2-3', text:'Geometry 図形特訓の後半4分野（三平方 / 円周・周囲 / 立体3D / 多角形・相似）を完了し全30問制覇', link:'#/drills/geom', linkLabel:'図形特訓へ' },
-      { id:'w2-4', text:'単語ドリル：追加強化 Tier 2（35語）＋ Set 5〜10 を毎日15分＋苦手単語クイズ復習', link:'#/vocab', linkLabel:'単語ドリルへ' },
-      { id:'w2-5', text:'【土曜】フル模試 2（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログで復習（目標：Total 1950+ / Reading 35%+）', link:'#/home', linkLabel:'フル模試2へ' }
+      { id:'w2-3', text:'Algebra 代数特訓の後半3分野（因数分解・二次方程式 / 関数・指数・平方根 / 連立方程式）12問を完了し全24問制覇', link:'#/drills/algebra', linkLabel:'代数特訓へ' },
+      { id:'w2-4', text:'Geometry 図形特訓の後半4分野（三平方 / 円周・周囲 / 立体3D / 多角形・相似）を完了し全30問制覇', link:'#/drills/geom', linkLabel:'図形特訓へ' },
+      { id:'w2-5', text:'単語ドリル：追加強化 Tier 2（35語）＋ Set 5〜10 を毎日15分＋苦手単語クイズ復習', link:'#/vocab', linkLabel:'単語ドリルへ' },
+      { id:'w2-6', text:'【土曜】フル模試 2（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログで復習（目標：Total 1980+ / Math 710+）', link:'#/home', linkLabel:'フル模試2へ' }
     ]
   },
   {
-    wk: 'Week 3', title: '本番スピード養成（30秒/問・5分/題） → フル模試 3',
-    focus: '前半15〜20問の正答率90%＋後半難問の勇気あるSkip ／ 週末に「フル模試 3（EMA準拠）」を通し受験',
+    wk: 'Week 3', title: '本番スピード養成 & 根拠確認の精度UP → フル模試 3',
+    focus: 'Verbal前半15〜20問の確実な得点＋Reading細部・推論対策 ／ 週末に「フル模試 3（EMA準拠）」',
     tasks: [
       { id:'w3-1', text:'単語ドリル「⏱ 本番ペース（1問30秒）ランダム20問」を毎日1回（正答率80%目標）＋ Set 11〜15 を確認', link:'#/vocab', linkLabel:'30秒ペースへ' },
-      { id:'w3-2', text:'平日セクション単体練習：フル模試 1・2 の弱点セクション（Reading 40分 / Verbal 30分）を時間厳守でリベンジ演習', link:'#/home', linkLabel:'単体練習へ' },
-      { id:'w3-3', text:'Geometry 図形特訓「ランダム10問」を火・木に実施し、図形・座標変換の計算精度を維持', link:'#/drills/geom', linkLabel:'図形ランダムへ' },
+      { id:'w3-2', text:'平日セクション単体練習：フル模試 1・2 の弱点セクション（Reading 40分 / Verbal 30分）を「根拠確認＋勇気あるSkip」でリベンジ', link:'#/home', linkLabel:'単体練習へ' },
+      { id:'w3-3', text:'Math 強化：Algebra ランダム10問（火）＋ Geometry ランダム10問（木）で計算精度を仕上げる（Math 730+ 狙い）', link:'#/drills/algebra', linkLabel:'代数ランダムへ' },
       { id:'w3-4', text:'Writing Sample 25分タイピング練習を1〜2回（250〜350語で Intro → Body×2 → Conclusion を完結させセルフチェック）', link:'#/home', linkLabel:'Writingへ' },
-      { id:'w3-5', text:'【土曜】フル模試 3（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログ集計（目標：Total 2000+ / Reading 40–45%+）', link:'#/home', linkLabel:'フル模試3へ' }
+      { id:'w3-5', text:'【土曜】フル模試 3（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログ集計（目標：Total 2020+ / Reading 40%+）', link:'#/home', linkLabel:'フル模試3へ' }
     ]
   },
   {
-    wk: 'Week 4', title: '総仕上げ：目標スコア（2020–2090）安定化 → フル模試 4',
+    wk: 'Week 4', title: '総仕上げ：目標スコア（2050–2100+）安定化 → フル模試 4',
     focus: '苦手単語・間違えた問題の完全潰し ／ 週末に「フル模試 4（EMA準拠・総仕上げ）」を通し受験',
     tasks: [
       { id:'w4-1', text:'テスト結果・解説の「よく間違える問題（上位）」を解き直し、全問根拠を持って正解できる状態にする', link:'#/history', linkLabel:'解き直しへ' },
       { id:'w4-2', text:'単語ドリルの「苦手な単語をクイズで復習」をゼロに近づける ＋ Tier 3 難関25語＆Set 16〜20 を一読', link:'#/vocab', linkLabel:'苦手単語へ' },
-      { id:'w4-3', text:'Geometry 図形特訓「ランダム10問」で正答率90%以上を確認（Math 700+ で総合点を力強く牽引！）', link:'#/drills/geom', linkLabel:'図形仕上げへ' },
-      { id:'w4-4', text:'【土曜・最終模試】本番と同じ朝の時間帯に「フル模試 4（EMA本番準拠・全150問＋Writing）」を通し受験（目標：Total 2020–2090 / Reading 45–50%+）', link:'#/home', linkLabel:'フル模試4へ' },
-      { id:'w4-5', text:'【試験前日】新しい難問は解かず、語根45個と「−¼スキップルール」だけ軽く確認して早めに就寝！', link:'#/drills/roots', linkLabel:'最終確認へ' }
+      { id:'w4-3', text:'Algebra ランダム10問 & Geometry ランダム10問でともに90%以上を確認（Math 730〜750+ で総合点を力強く牽引！）', link:'#/drills/geom', linkLabel:'図形仕上げへ' },
+      { id:'w4-4', text:'【土曜・最終模試】本番と同じ朝の時間帯に「フル模試 4（EMA本番準拠・全150問＋Writing）」を通し受験（目標：Total 2050+ / Math 730+）', link:'#/home', linkLabel:'フル模試4へ' },
+      { id:'w4-5', text:'【試験前日】新しい難問は解かず、語根45個と「−¼スキップルール」「Reading根拠行確認」だけ軽く確認して早めに就寝！', link:'#/drills/roots', linkLabel:'最終確認へ' }
     ]
   }
 ];
@@ -1439,10 +1449,10 @@ function renderPlan(){
         <h3 style="margin-top:0">📊 目標スコア &amp; 学習時間配分</h3>
         <table>
           <tr><th class="l">セクション</th><th>目標スコア</th><th>学習比率</th></tr>
-          <tr><td class="l"><b>Verbal</b>（最大の伸び代）</td><td><b>650+ (40%+)</b></td><td><b>50%</b></td></tr>
-          <tr><td class="l"><b>Reading</b>（最重要セクション）</td><td><b>660+ (45%+)</b></td><td><b>40%</b></td></tr>
-          <tr><td class="l"><b>Quantitative</b>（強み＋図形）</td><td><b>700–720 (55%+)</b></td><td><b>10%</b></td></tr>
-          <tr style="background:#eef2f7"><td class="l"><b>Total（総合）</b></td><td><b>2010–2030+</b></td><td>100%</td></tr>
+          <tr><td class="l"><b>Verbal</b>（語彙・類推・スキップ戦略）</td><td><b>650–670+ (40–50%+)</b></td><td><b>40%</b></td></tr>
+          <tr><td class="l"><b>Reading</b>（本文の根拠行確認・推論）</td><td><b>660+ (50%+)</b></td><td><b>35%</b></td></tr>
+          <tr><td class="l"><b>Quantitative</b>（代数＋図形で稼ぐ！）</td><td><b>730–750+ (75%+)</b></td><td><b>25%</b></td></tr>
+          <tr style="background:#eef2f7"><td class="l"><b>Total（総合）</b></td><td><b>2040–2080+</b></td><td>100%</td></tr>
         </table>
       </div>
       <div class="card">
@@ -1459,10 +1469,11 @@ function renderPlan(){
     </div>
 
     <div class="card small" style="background:#f8fdfe;border-color:#0d7c8a">
-      <b>💡 スコアアップのための3大鉄則</b>
+      <b>💡 スコアアップのための4大鉄則</b>
       <ul style="margin:6px 0 0;padding-left:20px">
-        <li><b>誤答ペナルティ（−¼）の徹底：</b>選択肢を ✕ で <b>2択以上消去できれば推測して解答</b>、<b>0〜1択しか消せなければ必ず空欄（Skip）</b>。特に Verbal 後半（Q21–30 / Q51–60）は勇気あるスキップが得点増に直結します。</li>
-        <li><b>Reading のパッセージ取捨選択：</b>40分で8題（1題5分）。<b>得意な科学・歴史・現代文を先に解き、詩（Poetry）や古文調の小説は最後</b>に回しましょう。極端な表現（always / never / only）は即消去！</li>
+        <li><b>「全問埋め禁止」— −¼ ペナルティの徹底回避：</b>最後まで終わらせるより、<b>0〜1択しか消せない難問は必ず空欄（Skip）</b>にする方が確実にスコアが上がります。✕ で <b>2択以上消去できたときだけ推測して解答</b>！</li>
+        <li><b>Reading は「本文の該当行に戻って根拠確認（Details &amp; Inference）」：</b>記憶や感覚で素早く選ぶと細部のひっかけに引っかかります。必ず本文の該当行へ戻って根拠を指差し確認しましょう。極端表現（always / never / only）は即消去！</li>
+        <li><b>Math は「Algebra（代数）＋ Geometry（図形）」の2本柱：</b>出題数の約6割を占める代数（方程式・グラフ・関数）と図形を固めれば、Math 730+ で総合点を一気に引き上げられます。</li>
         <li><b>Writing Sample も志望校は必ず読みます：</b>スコアには入りませんが志望校へ直送されます。25分で250〜350語、結論まで完結させる練習を週1回行いましょう。</li>
       </ul>
     </div>
@@ -1501,10 +1512,35 @@ function renderDrills(mode){
 
   const tabs = `<div class="filters">
     <button class="${mode==='geom'?'on':''}" onclick="location.hash='#/drills/geom'">📐 Geometry 図形特訓（30問）</button>
+    <button class="${mode==='algebra'?'on':''}" onclick="location.hash='#/drills/algebra'">🧮 Algebra 代数特訓（24問）</button>
     <button class="${mode==='reading'?'on':''}" onclick="location.hash='#/drills/reading'">📖 Reading 攻略（4題）</button>
     <button class="${mode==='roots'?'on':''}" onclick="location.hash='#/drills/roots'">🌳 語根・接頭辞（45個）</button>
     <button class="${mode==='skip'?'on':''}" onclick="location.hash='#/drills/skip'">🎯 −¼ スキップ判断（8問）</button>
   </div>`;
+
+  if (mode === 'algebra') {
+    const cats = window.ALGEBRA_CATS || [];
+    const qs = window.ALGEBRA_DRILLS || [];
+    app.innerHTML = `<h1>🧮 Algebra 代数特訓ドリル（EMA公式6分野・24問）</h1>
+      <p class="muted">SSAT Upper Level 数学で最も出題数が多い <b>Algebra（代数・関数・グラフ・方程式・文章題）</b> を徹底強化します。</p>
+      ${tabs}
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="startAlgebraDrill('random10')">🎲 全6分野ランダム10問（おすすめ）</button>
+          <button class="btn sec" onclick="startAlgebraDrill('all')">全24問まとめて挑戦</button>
+        </div>
+      </div>
+      <h2>EMA公式 Algebra 6分野別</h2>
+      <div class="grid2">${cats.map(c => {
+        const cnt = qs.filter(q => q.cat === c.id).length;
+        return `<div class="card">
+          <h3 style="margin-top:0">${esc(c.ja)} <span class="small muted">(${esc(c.name)})</span></h3>
+          <p class="small muted" style="margin:4px 0 10px">💡 ${esc(c.tip)}</p>
+          <button class="btn sec" onclick="startAlgebraDrill('${c.id}')">この分野を解く（${cnt}問）</button>
+        </div>`;
+      }).join('')}</div>`;
+    return;
+  }
 
   if (mode === 'geom') {
     const cats = window.GEOM_CATS || [];
@@ -1536,7 +1572,12 @@ function renderDrills(mode){
       <p class="muted">Reading 40〜50%+ へ！EMA本番と同じ行番号付きパッセージで、5分ペースと「ひっかけ選択肢（極端表現・すり替え・本文外）」の消去を特訓します。</p>
       ${tabs}
       <div class="card small" style="background:#f8fdfe;border-color:#0d7c8a">
-        <b>Reading 必勝ルーティン：</b>① 最初に設問をサッと見る（Main Idea / 行番号指定 / EXCEPT を確認）→ ② 1題5分以内で解く → ③ <code>always / never / only / completely</code> を含む極端な選択肢を ✕ で消去！
+        <b>Reading 必勝ルーティン（Details &amp; Inference 攻略）：</b>
+        <ol style="margin:6px 0 0;padding-left:20px">
+          <li>最初に設問をサッと見る（Main Idea / 行番号指定 / EXCEPT を確認）</li>
+          <li><b>記憶や印象だけで選ばず、必ず本文の該当行に戻って根拠を確認する（Evidence-Back）</b></li>
+          <li><code>always / never / only / completely</code> を含む極端表現は即 ✕ で消去！根拠が見つからず0〜1択しか消せない問題は勇気を持って <b>Skip（0点）</b></li>
+        </ol>
       </div>
       <div class="grid2">${rds.map((p, i) => `<div class="card">
         <h3 style="margin-top:0">${esc(p.title)}</h3>
@@ -1590,6 +1631,13 @@ function startGeomDrill(which){
   DR = { type:'geom', title, items, i:0, picked:null, ok:0, skip:0, ng:[], elim:[] };
   location.hash === '#/drills/session' ? drawDrillSession() : location.hash = '#/drills/session';
 }
+function startAlgebraDrill(which){
+  const qs = (window.ALGEBRA_DRILLS || []).map(q => ({...q, prompt:fx(q.prompt), choices:q.choices.map(fx), expl:fx(q.expl)}));
+  let items = which === 'all' ? qs.slice() : which === 'random10' ? shuffle(qs).slice(0,10) : qs.filter(q => q.cat === which);
+  const title = which === 'all' ? 'Algebra 全24問' : which === 'random10' ? 'Algebra ランダム10問' : (window.ALGEBRA_CATS.find(c=>c.id===which)?.ja || which);
+  DR = { type:'algebra', title, items, i:0, picked:null, ok:0, skip:0, ng:[], elim:[] };
+  location.hash === '#/drills/session' ? drawDrillSession() : location.hash = '#/drills/session';
+}
 function startReadingDrill(idx){
   const p = (window.READING_DRILLS || [])[idx]; if (!p) return;
   DR = { type:'reading', title:p.title, passage:p, items:p.questions, i:0, picked:null, ok:0, skip:0, ng:[], elim:[], secLeft: p.targetMin * 60 };
@@ -1609,13 +1657,13 @@ function startSkipDrill(){
 function drawDrillSession(){
   stopDrTimer();
   if (!DR) return renderDrills('geom');
-  const back = DR.type === 'geom' ? '#/drills/geom' : DR.type === 'reading' ? '#/drills/reading' : DR.type === 'skip' ? '#/drills/skip' : '#/drills/roots';
+  const back = DR.type === 'geom' ? '#/drills/geom' : DR.type === 'algebra' ? '#/drills/algebra' : DR.type === 'reading' ? '#/drills/reading' : DR.type === 'skip' ? '#/drills/skip' : '#/drills/roots';
   if (DR.i >= DR.items.length) {
     const raw = DR.ok - (DR.ng.length * 0.25);
     app.innerHTML = `<h1>${esc(DR.title)}：完了！</h1><div class="card">
       ${DR.type === 'rootCard'
         ? `<p>${DR.items.length}個の語根・接頭辞を確認しました！次はクイズで定着をチェックしましょう。</p>`
-        : `<p style="font-size:20px">正解 <b>${DR.ok} / ${DR.items.length}</b>${DR.skip ? `（スキップ ${DR.skip}問）` : ''}${(DR.type==='geom'||DR.type==='reading') ? `　素点：<b>${fmtRaw(raw)}</b>` : ''}</p>
+        : `<p style="font-size:20px">正解 <b>${DR.ok} / ${DR.items.length}</b>${DR.skip ? `（スキップ ${DR.skip}問）` : ''}${(DR.type==='geom'||DR.type==='algebra'||DR.type==='reading') ? `　素点：<b>${fmtRaw(raw)}</b>` : ''}</p>
            ${DR.ng.length ? `<h3>間違えた問題</h3><ul>${DR.ng.map(x=>`<li>${x}</li>`).join('')}</ul>` : '<p>全問正解！素晴らしい精度です🎉</p>'}`}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <a class="btn" href="${back}" style="text-decoration:none">ドリル一覧へ戻る</a>
@@ -1673,16 +1721,16 @@ function drawDrillSession(){
     if (done) { if (l === qObj.ans) cls = 'vq correct'; else if (l === DR.picked) cls = 'vq wrong'; }
     return `<div class="choice ${cls}" onclick="${done ? '' : `pickDrill('${l}')`}">
       <span class="letter">${l}</span><span class="ctext">${c}</span>
-      ${!done && (DR.type==='geom'||DR.type==='reading') ? `<button class="x" title="消去" onclick="event.stopPropagation();toggleDrillElim('${l}')">✕</button>` : ''}
+      ${!done && (DR.type==='geom'||DR.type==='algebra'||DR.type==='reading') ? `<button class="x" title="消去" onclick="event.stopPropagation();toggleDrillElim('${l}')">✕</button>` : ''}
     </div>`;
   }).join('');
 
   const qCardHTML = `<div class="card">
-    <div class="partlabel">${DR.type==='geom' ? 'Geometry: ' + esc(it.topic) : DR.type==='rootQuiz' ? `語根：${esc(it.r)}（${esc(it.kind)}）` : 'Reading Comprehension'}</div>
+    <div class="partlabel">${DR.type==='geom' ? 'Geometry: ' + esc(it.topic) : DR.type==='algebra' ? 'Algebra: ' + esc(it.topic) : DR.type==='rootQuiz' ? `語根：${esc(it.r)}（${esc(it.kind)}）` : 'Reading Comprehension'}</div>
     ${it.svg ? `<div class="svgbox">${it.svg}</div>` : ''}
     <div class="prompt" style="margin-top:10px">${qObj.prompt}</div>
     ${choicesHTML}
-    ${!done && (DR.type==='geom'||DR.type==='reading') ? `<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+    ${!done && (DR.type==='geom'||DR.type==='algebra'||DR.type==='reading') ? `<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
       <span class="small muted">2択以上 ✕ 消去できれば推測OK / 0〜1択ならSkip</span>
       <button class="btn sec" style="padding:5px 12px;font-size:13px" onclick="pickDrill('SKIP')">⏭ スキップ（0点）</button>
     </div>` : ''}
