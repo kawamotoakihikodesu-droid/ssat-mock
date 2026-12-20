@@ -1344,47 +1344,47 @@ function installCard(){
 const LS_PLAN = 'ssatMock.plan.v1';
 const PLAN_WEEKS = [
   {
-    wk: 'Week 1', title: '土台固め：−¼ルール定着 & Geometry図形・語根マスター',
-    focus: 'Verbal 5 : Reading 4 : Math(図形) 1',
+    wk: 'Week 1', title: '土台固め：−¼ルール定着 & 語根・図形前半 → フル模試 1',
+    focus: 'Verbal 5 : Reading 4 : Math(図形) 1 ／ 週末に「フル模試 1（EMA準拠）」を通し受験',
     tasks: [
-      { id:'w1-1', text:'誤答ペナルティ（−¼）スキップ判断トレーナー8問を全問クリアし、「2択以上消去→解答／0〜1択消去→Skip」を体得する', link:'#/drills/skip', linkLabel:'スキップ練習へ' },
-      { id:'w1-2', text:'語根・接頭辞・接尾辞ドリル（45個）を1周＋クイズで80%以上取る（未知語のプラス/マイナス判定力を養成）', link:'#/drills/roots', linkLabel:'語根ドリルへ' },
-      { id:'w1-3', text:'Geometry 図形特訓（平行線・斜線部面積・座標・変換）を20問以上解き、本番に出た図形パターンを潰す', link:'#/drills/geom', linkLabel:'図形特訓へ' },
+      { id:'w1-1', text:'誤答ペナルティ（−¼）スキップ判断トレーナー8問をクリアし、「2択以上消去→解答／0〜1択消去→Skip」を体得する', link:'#/drills/skip', linkLabel:'スキップ練習へ' },
+      { id:'w1-2', text:'語根・接頭辞・接尾辞ドリル（45個）を1周＋語源推測クイズで80%以上取る（未知語のプラス/マイナス判定力を養成）', link:'#/drills/roots', linkLabel:'語根ドリルへ' },
+      { id:'w1-3', text:'Geometry 図形特訓の前半4分野（角度・平行線 / 面積・斜線部 / 座標 / 図形の移動）を完了する', link:'#/drills/geom', linkLabel:'図形特訓へ' },
       { id:'w1-4', text:'単語ドリル：追加強化 Tier 1（40語）＋ Set 1〜4 のカード＆クイズを毎日15分', link:'#/vocab', linkLabel:'単語ドリルへ' },
-      { id:'w1-5', text:'【週末】フル模試 4（EMA本番準拠）の Verbal / Reading / 数学① を制限時間通りに受験し、3分類ミスログを記録', link:'#/home', linkLabel:'模試へ' }
+      { id:'w1-5', text:'【土曜】フル模試 1（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログを記録＆解き直し（目標：Total 1900+）', link:'#/home', linkLabel:'フル模試1へ' }
     ]
   },
   {
-    wk: 'Week 2', title: 'Reading 攻略 & Analogies ブリッジ文徹底',
-    focus: '最重要の Reading 時間配分（5分/題）とひっかけ消去',
+    wk: 'Week 2', title: 'Reading 攻略 & アナロジー・図形後半 → フル模試 2',
+    focus: 'Reading 5分/題ペースとひっかけ消去 ／ 週末に「フル模試 2（EMA準拠）」を通し受験',
     tasks: [
       { id:'w2-1', text:'Reading 攻略・ひっかけ消去ドリル全4パッセージ（5分タイマー）を解き、極端表現・本文外情報の罠を見抜く', link:'#/drills/reading', linkLabel:'Readingドリルへ' },
-      { id:'w2-2', text:'アナロジー練習（全12タイプ）で「ブリッジ文」を声に出して作り、20問×3セット実施（語順逆転の罠に注意）', link:'#/vocab/analogy', linkLabel:'アナロジーへ' },
-      { id:'w2-3', text:'単語ドリル：追加強化 Tier 2（35語）＋ Set 5〜10 を毎日15分＋苦手単語クイズ復習', link:'#/vocab', linkLabel:'単語ドリルへ' },
-      { id:'w2-4', text:'Geometry 図形特訓の残り（三平方・円周・立体3D・相似）10問を完了（火・木にMath維持5〜10問）', link:'#/drills/geom', linkLabel:'図形特訓へ' },
-      { id:'w2-5', text:'【土曜】フル模試 4（全150問＋Writing）を通し受験 →【日曜】3分類ミスログで復習（目標：Total 1930+）', link:'#/home', linkLabel:'フル模試4へ' }
+      { id:'w2-2', text:'アナロジー練習（全12タイプ）で「ブリッジ文」を作り、20問×3セット実施（語順逆転の罠に注意）', link:'#/vocab/analogy', linkLabel:'アナロジーへ' },
+      { id:'w2-3', text:'Geometry 図形特訓の後半4分野（三平方 / 円周・周囲 / 立体3D / 多角形・相似）を完了し全30問制覇', link:'#/drills/geom', linkLabel:'図形特訓へ' },
+      { id:'w2-4', text:'単語ドリル：追加強化 Tier 2（35語）＋ Set 5〜10 を毎日15分＋苦手単語クイズ復習', link:'#/vocab', linkLabel:'単語ドリルへ' },
+      { id:'w2-5', text:'【土曜】フル模試 2（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログで復習（目標：Total 1950+ / Reading 35%+）', link:'#/home', linkLabel:'フル模試2へ' }
     ]
   },
   {
-    wk: 'Week 3', title: '本番スピード養成（Verbal 30秒/問・Reading 5分/題）',
-    focus: '前半15〜20問の正答率90%＋後半難問の勇気あるSkip',
+    wk: 'Week 3', title: '本番スピード養成（30秒/問・5分/題） → フル模試 3',
+    focus: '前半15〜20問の正答率90%＋後半難問の勇気あるSkip ／ 週末に「フル模試 3（EMA準拠）」を通し受験',
     tasks: [
-      { id:'w3-1', text:'単語ドリル「⏱ 本番ペース（1問30秒）ランダム20問」を毎日1回（正答率80%目標）', link:'#/vocab', linkLabel:'30秒ペースへ' },
-      { id:'w3-2', text:'フル模試 1〜3 から平日セクション単体練習：Reading 40分×2回（得意な科学・歴史から解き、詩は最後に回す練習）', link:'#/home', linkLabel:'単体練習へ' },
-      { id:'w3-3', text:'フル模試 1〜3 から平日セクション単体練習：Verbal 30分×2回（前半15問を確実に、後半23〜30問で0〜1択消去は即Skip）', link:'#/home', linkLabel:'単体練習へ' },
-      { id:'w3-4', text:'Writing Sample 25分タイピング練習を2回（250〜350語で Intro → Body×2 → Conclusion を完結させ保護者とチェック）', link:'#/home', linkLabel:'Writingへ' },
-      { id:'w3-5', text:'【土曜】フル模試（未受験の回）を通し受験 →【日曜】ミスログ集計（目標：Total 1980–2020 / Reading 40%+）', link:'#/history', linkLabel:'結果分析へ' }
+      { id:'w3-1', text:'単語ドリル「⏱ 本番ペース（1問30秒）ランダム20問」を毎日1回（正答率80%目標）＋ Set 11〜15 を確認', link:'#/vocab', linkLabel:'30秒ペースへ' },
+      { id:'w3-2', text:'平日セクション単体練習：フル模試 1・2 の弱点セクション（Reading 40分 / Verbal 30分）を時間厳守でリベンジ演習', link:'#/home', linkLabel:'単体練習へ' },
+      { id:'w3-3', text:'Geometry 図形特訓「ランダム10問」を火・木に実施し、図形・座標変換の計算精度を維持', link:'#/drills/geom', linkLabel:'図形ランダムへ' },
+      { id:'w3-4', text:'Writing Sample 25分タイピング練習を1〜2回（250〜350語で Intro → Body×2 → Conclusion を完結させセルフチェック）', link:'#/home', linkLabel:'Writingへ' },
+      { id:'w3-5', text:'【土曜】フル模試 3（EMA本番準拠・全150問＋Writing）を通し受験 →【日曜】3分類ミスログ集計（目標：Total 2000+ / Reading 40–45%+）', link:'#/home', linkLabel:'フル模試3へ' }
     ]
   },
   {
-    wk: 'Week 4', title: '総仕上げ：目標スコア（2000+ / 2090）安定化',
-    focus: '苦手単語・間違えた問題の完全潰し＋本番シミュレーション',
+    wk: 'Week 4', title: '総仕上げ：目標スコア（2020–2090）安定化 → フル模試 4',
+    focus: '苦手単語・間違えた問題の完全潰し ／ 週末に「フル模試 4（EMA準拠・総仕上げ）」を通し受験',
     tasks: [
       { id:'w4-1', text:'テスト結果・解説の「よく間違える問題（上位）」を解き直し、全問根拠を持って正解できる状態にする', link:'#/history', linkLabel:'解き直しへ' },
-      { id:'w4-2', text:'単語ドリルの「苦手な単語をクイズで復習」をゼロに近づける＋Tier 3 難関25語も一読', link:'#/vocab', linkLabel:'苦手単語へ' },
-      { id:'w4-3', text:'Geometry 図形特訓 ランダム10問で90%以上を確認（Math 710+ で総合点を力強く牽引！）', link:'#/drills/geom', linkLabel:'図形仕上げへ' },
-      { id:'w4-4', text:'【最終模試】本番と同じ朝の時間帯にフル模試を通し受験（目標：Total 2020+ / Reading 45–50%+ / Q 700+）', link:'#/home', linkLabel:'最終模試へ' },
-      { id:'w4-5', text:'試験前日：新しい難問は解かず、語根45個と「−¼スキップルール」だけ軽く確認して早めに就寝！', link:'#/drills/roots', linkLabel:'最終確認へ' }
+      { id:'w4-2', text:'単語ドリルの「苦手な単語をクイズで復習」をゼロに近づける ＋ Tier 3 難関25語＆Set 16〜20 を一読', link:'#/vocab', linkLabel:'苦手単語へ' },
+      { id:'w4-3', text:'Geometry 図形特訓「ランダム10問」で正答率90%以上を確認（Math 700+ で総合点を力強く牽引！）', link:'#/drills/geom', linkLabel:'図形仕上げへ' },
+      { id:'w4-4', text:'【土曜・最終模試】本番と同じ朝の時間帯に「フル模試 4（EMA本番準拠・全150問＋Writing）」を通し受験（目標：Total 2020–2090 / Reading 45–50%+）', link:'#/home', linkLabel:'フル模試4へ' },
+      { id:'w4-5', text:'【試験前日】新しい難問は解かず、語根45個と「−¼スキップルール」だけ軽く確認して早めに就寝！', link:'#/drills/roots', linkLabel:'最終確認へ' }
     ]
   }
 ];
